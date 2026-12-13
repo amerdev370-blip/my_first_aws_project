@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DineBH — Discover Your Next Favourite Table</title>
+<style>
+/* ============ DESIGN TOKENS ============ */
+:root{
+  --cream:#FFF7EF;
+  --ink:#2A2118;
+  --muted:#7A6A5D;
+  --primary:#E0532F;
+  --primary-dark:#C43F20;
+  --green:#1E4D3B;
+  --gold:#F2A93B;
+  --line:#EADCCD;
+  --card:#FFFFFF;
+  --shadow:0 18px 34px rgba(74,52,36,.13);
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+body{
+  margin:0;
+  font-family:"Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  background:
+    radial-gradient(1100px 500px at 90% -10%, #FFE9D6 0%, transparent 60%),
+    radial-gradient(900px 500px at -10% 0%, #EAF3EE 0%, transparent 55%),
+    var(--cream);
+  color:var(--ink);
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+
+a{color:inherit;}
+img{max-width:100%;display:block;}
+
+/* ============ HEADER ============ */
+.site-header{
+  position:sticky;
+  top:0;
+  z-index:60;
+  background:rgba(255,247,239,.92);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+
+.header-inner{
+  max-width:1240px;
+  margin:0 auto;
+  padding:12px 24px;
+  display:flex;
+  align-items:center;
+  gap:22px;
+  flex-wrap:wrap;
+}
+
+/* ---- Logo + slogan ---- */
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-decoration:none;
+  flex-shrink:0;
+}
+
+.logo-mark{
+  width:46px;
+  height:46px;
+  border-radius:14px;
+  background:linear-gradient(135deg, var(--primary), var(--gold));
+  display:grid;
+  place-items:center;
+  color:#fff;
+  box-shadow:0 8px 18px rgba(224,83,47,.32);
+  flex-shrink:0;
+}
+.logo-mark svg{width:24px;height:24px;}
+
+.brand-text{display:flex;flex-direction:column;line-height:1.15;}
+
+.brand-name{
+  font-size:1.32rem;
+  font-weight:800;
+  letter-spacing:-.03em;
+}
+.brand-name span{color:var(--primary);}
+
+.slogan{
+  font-size:.68rem;
+  font-weight:700;
+  letter-spacing:.11em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-top:3px;
+}
+
+/* ---- Navigation ---- */
+.main-nav{
+  display:flex;
+  align-items:center;
+  gap:4px;
+  flex:1;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+.main-nav a{
+  padding:9px 15px;
+  border-radius:10px;
+  text-decoration:none;
+  font-weight:600;
+  font-size:.92rem;
+  color:var(--ink);
+  transition:background .2s, color .2s;
+  white-space:nowrap;
+}
+.main-nav a:hover{background:#F6E7D8;color:var(--primary-dark);}
+.main-nav a.active{background:#FDEDE5;color:var(--primary);}
+
+/* ---- Language toggle ---- */
+.lang-toggle{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:2px;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:3px;
+  flex-shrink:0;
+}
+.lang-toggle input{
+  position:absolute;
+  opacity:0;
+  pointer-events:none;
+  width:0;
+  height:0;
+}
+.lang-toggle label{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding:6px 11px;
+  border-radius:999px;
+  font-size:.78rem;
+  font-weight:800;
+  letter-spacing:.03em;
+  color:var(--muted);
+  cursor:pointer;
+  transition:.2s;
+  user-select:none;
+}
+.lang-toggle label:hover{color:var(--primary-dark);}
+.lang-toggle .flag{
+  width:20px;
+  height:14px;
+  border-radius:3px;
+  display:block;
+  box-shadow:0 0 0 1px rgba(0,0,0,.08);
+  flex-shrink:0;
+}
+.lang-toggle input:checked + label{
+  background:var(--green);
+  color:#fff;
+  box-shadow:0 4px 10px rgba(30,77,59,.28);
+}
+
+/* ---- Login / Signup ---- */
+.header-actions{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-shrink:0;
+}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  padding:10px 20px;
+  border-radius:999px;
+  font-family:inherit;
+  font-size:.88rem;
+  font-weight:700;
+  text-decoration:none;
+  border:1px solid transparent;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:transform .2s, background .2s, box-shadow .2s, border-color .2s, color .2s;
+}
+.btn-ghost{
+  background:#fff;
+  border-color:var(--line);
+  color:var(--ink);
+}
+.btn-ghost:hover{border-color:var(--primary);color:var(--primary);}
+.btn-primary{
+  background:var(--primary);
+  color:#fff;
+  box-shadow:0 8px 18px rgba(224,83,47,.3);
+}
+.btn-primary:hover{background:var(--primary-dark);transform:translateY(-1px);}
+
+/* ============ HERO / SEARCH ============ */
+.hero{
+  max-width:1240px;
+  margin:0 auto;
+  padding:48px 24px 0;
+  text-align:center;
+}
+
+.hero h1{
+  margin:0 0 12px;
+  font-size:clamp(1.85rem, 3.6vw, 2.85rem);
+  letter-spacing:-.03em;
+  line-height:1.15;
+}
+.hero h1 em{font-style:normal;color:var(--primary);}
+
+.hero p{
+  margin:0 auto 28px;
+  max-width:560px;
+  color:var(--muted);
+  font-size:1rem;
+}
+
+/* ---- Search bar ---- */
+.search-bar{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  max-width:740px;
+  margin:0 auto;
+  padding:8px 8px 8px 20px;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:999px;
+  box-shadow:0 16px 36px rgba(74,52,36,.09);
+  transition:box-shadow .25s, border-color .25s;
+}
+.search-bar:focus-within{
+  border-color:#F3B69F;
+  box-shadow:0 18px 40px rgba(224,83,47,.18);
+}
+.search-bar .search-icon{
+  width:20px;
+  height:20px;
+  color:var(--muted);
+  flex-shrink:0;
+}
+.search-bar input{
+  flex:1;
+  min-width:0;
+  border:0;
+  outline:0;
+  background:transparent;
+  padding:11px 0;
+  font-family:inherit;
+  font-size:1rem;
+  color:var(--ink);
+}
+.search-bar input::placeholder{color:#B4A395;}
+.search-bar button{
+  border:0;
+  padding:12px 28px;
+  border-radius:999px;
+  background:var(--primary);
+  color:#fff;
+  font-family:inherit;
+  font-size:.95rem;
+  font-weight:700;
+  cursor:pointer;
+  transition:background .2s, transform .2s;
+}
+.search-bar button:hover{background:var(--primary-dark);transform:translateY(-1px);}
+
+/* ============ FILTERS ============ */
+.filter-section{
+  max-width:1240px;
+  margin:0 auto;
+  padding:26px 24px 0;
+}
+
+.filters{
+  display:grid;
+  grid-template-columns:repeat(4, 1fr);
+  gap:20px 28px;
+  padding:22px 24px;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:20px;
+  box-shadow:0 10px 26px rgba(74,52,36,.05);
+}
+
+.filter-group h3{
+  margin:0 0 10px;
+  font-size:.72rem;
+  font-weight:800;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+
+.chips{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.chip{
+  position:relative;
+  display:inline-flex;
+}
+.chip input{
+  position:absolute;
+  opacity:0;
+  pointer-events:none;
+  width:0;
+  height:0;
+}
+.chip span{
+  display:inline-block;
+  padding:7px 14px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:#FDF8F3;
+  font-size:.82rem;
+  font-weight:600;
+  color:#5C4B3D;
+  cursor:pointer;
+  transition:.18s;
+  user-select:none;
+}
+.chip span:hover{border-color:var(--primary);color:var(--primary-dark);}
+.chip input:checked + span{
+  background:var(--primary);
+  border-color:var(--primary);
+  color:#fff;
+  box-shadow:0 6px 14px rgba(224,83,47,.28);
+}
+.chip input:focus-visible + span{
+  outline:2px solid var(--green);
+  outline-offset:2px;
+}
+
+/* ============ RESULTS ============ */
+.results{
+  max-width:1240px;
+  margin:0 auto;
+  padding:36px 24px 70px;
+}
+
+.results-head{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+  margin-bottom:22px;
+}
+.results-head h2{
+  margin:0;
+  font-size:1.42rem;
+  letter-spacing:-.02em;
+}
+.results-head p{
+  margin:0;
+  font-size:.88rem;
+  color:var(--muted);
+  font-weight:600;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(270px, 1fr));
+  gap:22px;
+}
+
+/* ---- Card ---- */
+.card{
+  display:flex;
+  flex-direction:column;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:18px;
+  overflow:hidden;
+  transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.card:hover{
+  transform:translateY(-5px);
+  box-shadow:var(--shadow);
+  border-color:#F3D4C1;
+}
+
+.card-media{
+  position:relative;
+  height:150px;
+  background:linear-gradient(135deg, var(--c1), var(--c2));
+  display:grid;
+  place-items:center;
+}
+.media-emoji{
+  font-size:3rem;
+  opacity:.92;
+  filter:drop-shadow(0 6px 10px rgba(0,0,0,.18));
+}
+
+.badge{
+  position:absolute;
+  top:12px;
+  left:12px;
+  padding:5px 11px;
+  border-radius:999px;
+  background:rgba(255,255,255,.94);
+  color:var(--green);
+  font-size:.66rem;
+  font-weight:800;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+
+/* ---- Like button ---- */
+.like{
+  position:absolute;
+  top:10px;
+  right:10px;
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  background:rgba(255,255,255,.94);
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  transition:transform .2s, background .2s;
+  box-shadow:0 4px 12px rgba(0,0,0,.12);
+}
+.like:hover{transform:scale(1.1);background:#fff;}
+.like input{
+  position:absolute;
+  opacity:0;
+  width:0;
+  height:0;
+  pointer-events:none;
+}
+.like svg{
+  width:20px;
+  height:20px;
+  fill:none;
+  stroke:#A08D7D;
+  stroke-width:2;
+  stroke-linejoin:round;
+  transition:stroke .2s, fill .2s;
+}
+.like input:checked ~ svg{
+  fill:#E63946;
+  stroke:#E63946;
+  animation:pop .35s ease;
+}
+@keyframes pop{
+  0%{transform:scale(1);}
+  40%{transform:scale(1.38);}
+  70%{transform:scale(.92);}
+  100%{transform:scale(1);}
+}
+
+/* ---- Card body ---- */
+.card-body{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  flex:1;
+  padding:16px 16px 18px;
+}
+
+.card-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:10px;
+}
+.card-head h3{
+  margin:0;
+  font-size:1.04rem;
+  letter-spacing:-.01em;
+  line-height:1.3;
+}
+.price{
+  flex-shrink:0;
+  padding:4px 9px;
+  border-radius:8px;
+  background:#EAF3EE;
+  color:var(--green);
+  font-size:.72rem;
+  font-weight:800;
+  white-space:nowrap;
+}
+
+.meta{
+  margin:0;
+  font-size:.82rem;
+  color:var(--muted);
+}
+
+.rating{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  font-size:.85rem;
+  color:var(--gold);
+  letter-spacing:.06em;
+}
+.rating b{
+  color:var(--ink);
+  font-size:.78rem;
+  letter-spacing:0;
+}
+
+.tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin:4px 0 0;
+  padding:0;
+  list-style:none;
+}
+.tags li{
+  padding:5px 9px;
+  border-radius:8px;
+  background:#FBF2E8;
+  border:1px solid #F0E2D3;
+  color:#8A6A4E;
+  font-size:.69rem;
+  font-weight:700;
+}
+
+/* ============ MODAL OVERLAY ============ */
+.modal-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(42,33,24,.55);
+  backdrop-filter:blur(5px);
+  -webkit-backdrop-filter:blur(5px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  opacity:0;
+  visibility:hidden;
+  transition:opacity .3s ease, visibility .3s ease;
+  z-index:100;
+}
+.modal-overlay.is-open{
+  opacity:1;
+  visibility:visible;
+}
+
+/* ============ AUTH MODAL ============ */
+.auth-modal{
+  position:relative;
+  width:100%;
+  max-width:420px;
+  background:#fff;
+  border-radius:24px;
+  padding:36px 32px 32px;
+  box-shadow:0 30px 70px rgba(42,33,24,.28);
+  transform:translateY(18px) scale(.97);
+  transition:transform .35s cubic-bezier(.2,.8,.3,1);
+  text-align:center;
+}
+.modal-overlay.is-open .auth-modal{
+  transform:translateY(0) scale(1);
+}
+
+.modal-close{
+  position:absolute;
+  top:14px;
+  right:14px;
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  border:0;
+  background:#FBF2E8;
+  color:var(--muted);
+  font-size:1.2rem;
+  line-height:1;
+  cursor:pointer;
+  display:grid;
+  place-items:center;
+  transition:background .2s, color .2s, transform .2s;
+}
+.modal-close:hover{background:#F6E0D1;color:var(--primary-dark);transform:rotate(90deg);}
+
+.auth-modal h2{
+  margin:0 0 6px;
+  font-size:1.5rem;
+  letter-spacing:-.02em;
+}
+.auth-modal .subtitle{
+  margin:0 0 26px;
+  font-size:.9rem;
+  color:var(--muted);
+}
+
+/* ---- Google button ---- */
+.google-btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  width:100%;
+  padding:13px 20px;
+  border-radius:999px;
+  border:1.5px solid #E3DCD5;
+  background:#fff;
+  font-family:inherit;
+  font-size:.95rem;
+  font-weight:700;
+  color:var(--ink);
+  cursor:pointer;
+  transition:transform .2s, box-shadow .2s, border-color .2s, background .2s;
+}
+.google-btn:hover{
+  border-color:#C9BFB5;
+  background:#FDFAF7;
+  transform:translateY(-1px);
+  box-shadow:0 8px 20px rgba(74,52,36,.1);
+}
+.google-btn:active{transform:translateY(0);}
+.google-btn svg{width:22px;height:22px;flex-shrink:0;}
+
+/* ---- Divider ---- */
+.divider{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin:22px 0;
+  color:#B4A395;
+  font-size:.75rem;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.divider::before,
+.divider::after{
+  content:"";
+  flex:1;
+  height:1px;
+  background:var(--line);
+}
+
+/* ---- Alternative form ---- */
+.auth-form{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  text-align:left;
+}
+.auth-form label{
+  font-size:.78rem;
+  font-weight:700;
+  color:var(--muted);
+  letter-spacing:.03em;
+}
+.auth-form input{
+  width:100%;
+  padding:12px 16px;
+  border-radius:12px;
+  border:1.5px solid var(--line);
+  background:#FDFAF7;
+  font-family:inherit;
+  font-size:.95rem;
+  color:var(--ink);
+  outline:none;
+  transition:border-color .2s, box-shadow .2s;
+}
+.auth-form input::placeholder{color:#B4A395;}
+.auth-form input:focus{
+  border-color:var(--primary);
+  box-shadow:0 0 0 3px rgba(224,83,47,.12);
+}
+
+.btn-submit{
+  margin-top:6px;
+  width:100%;
+  padding:13px;
+  border:0;
+  border-radius:12px;
+  background:var(--primary);
+  color:#fff;
+  font-family:inherit;
+  font-size:.95rem;
+  font-weight:700;
+  cursor:pointer;
+  transition:background .2s, transform .2s;
+}
+.btn-submit:hover{background:var(--primary-dark);transform:translateY(-1px);}
+
+.auth-footer{
+  margin:20px 0 0;
+  font-size:.85rem;
+  color:var(--muted);
+}
+.auth-footer a{
+  color:var(--primary);
+  font-weight:700;
+  text-decoration:none;
+}
+.auth-footer a:hover{text-decoration:underline;}
+
+/* ============ FOOTER ============ */
+.site-footer{
+  border-top:1px solid var(--line);
+  background:#FFFDFA;
+  padding:26px 24px;
+  text-align:center;
+  color:var(--muted);
+  font-size:.84rem;
+}
+.site-footer strong{color:var(--ink);}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:1040px){
+  .filters{grid-template-columns:repeat(2, 1fr);}
+}
+
+@media (max-width:880px){
+  .main-nav{
+    order:3;
+    flex-basis:100%;
+    justify-content:flex-start;
+    overflow-x:auto;
+    padding-bottom:4px;
+  }
+  .header-actions{margin-left:auto;}
+}
+
+@media (max-width:620px){
+  .header-inner{padding:10px 16px;gap:12px;}
+  .hero{padding:32px 16px 0;}
+  .filter-section{padding:20px 16px 0;}
+  .results{padding:28px 16px 56px;}
+  .filters{grid-template-columns:1fr;padding:18px;gap:16px;}
+  .search-bar{
+    flex-wrap:wrap;
+    border-radius:20px;
+    padding:12px;
+  }
+  .search-bar input{flex-basis:calc(100% - 34px);}
+  .search-bar button{width:100%;}
+  .brand-name{font-size:1.15rem;}
+  .slogan{font-size:.6rem;}
+  .btn{padding:9px 15px;font-size:.82rem;}
+  .lang-toggle label{padding:6px 8px;font-size:.72rem;}
+  .auth-modal{padding:32px 22px 26px;border-radius:20px;}
+  .auth-modal h2{font-size:1.3rem;}
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{transition-duration:.01ms !important;animation-duration:.01ms !important;}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header">
+  <div class="header-inner">
+
+    <!-- Logo + slogan -->
+    <a href="#" class="brand">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+             stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 3v6a2.5 2.5 0 0 0 5 0V3"/>
+          <path d="M9.5 11.5V21"/>
+          <path d="M17 3c-1.4 1.4-2 3.3-2 5.2 0 1.7.7 2.8 2 3.1V21"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">Dine<span>BH</span></span>
+        <span class="slogan">Discover your next favourite table</span>
+      </span>
+    </a>
+
+    <!-- Navigation -->
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#" class="active">Home</a>
+      <a href="#restaurants">Restaurants</a>
+      <a href="#">About Us</a>
+      <a href="#">Contact Us</a>
+    </nav>
+
+    <!-- Language toggle -->
+    <div class="lang-toggle" role="group" aria-label="Choose language">
+      <input type="radio" name="lang" id="lang-en" checked>
+      <label for="lang-en">
+        <svg class="flag" viewBox="0 0 30 20" aria-hidden="true">
+          <rect width="30" height="20" fill="#fff"/>
+          <g fill="#B22234">
+            <rect width="30" height="1.54" y="0"/>
+            <rect width="30" height="1.54" y="3.08"/>
+            <rect width="30" height="1.54" y="6.15"/>
+            <rect width="30" height="1.54" y="9.23"/>
+            <rect width="30" height="1.54" y="12.31"/>
+            <rect width="30" height="1.54" y="15.38"/>
+            <rect width="30" height="1.54" y="18.46"/>
+          </g>
+          <rect width="12" height="10.77" fill="#3C3B6E"/>
+          <g fill="#fff">
+            <circle cx="2" cy="2" r=".7"/><circle cx="6" cy="2" r=".7"/><circle cx="10" cy="2" r=".7"/>
+            <circle cx="4" cy="5.4" r=".7"/><circle cx="8" cy="5.4" r=".7"/>
+            <circle cx="2" cy="8.8" r=".7"/><circle cx="6" cy="8.8" r=".7"/><circle cx="10" cy="8.8" r=".7"/>
+          </g>
+        </svg>
+        EN
+      </label>
+
+      <input type="radio" name="lang" id="lang-ar">
+      <label for="lang-ar">
+        <svg class="flag" viewBox="0 0 30 20" aria-hidden="true">
+          <rect width="30" height="20" fill="#fff"/>
+          <path d="M9 0 L13 2 L9 4 L13 6 L9 8 L13 10 L9 12 L13 14 L9 16 L13 18 L9 20 L30 20 L30 0 Z"
+                fill="#CE1126"/>
+        </svg>
+        AR
+      </label>
+    </div>
+
+    <!-- Login / Signup -->
+    <div class="header-actions">
+      <button type="button" class="btn btn-ghost" id="loginBtn">Login</button>
+      <button type="button" class="btn btn-primary" id="signupBtn">Sign Up</button>
+    </div>
+
+  </div>
+</header>
+
+<!-- ================= HERO + SEARCH ================= -->
+<section class="hero">
+  <h1>Find your next <em>favourite table</em> in Bahrain</h1>
+  <p>Cafés, restaurants and hidden gems — filtered exactly the way you like them.</p>
+
+  <form class="search-bar" onsubmit="return false;">
+    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <circle cx="11" cy="11" r="7"/>
+      <path d="M20 20l-3.6-3.6"/>
+    </svg>
+    <input type="search" placeholder="please enter your query here" aria-label="Search restaurants">
+    <button type="submit">Search</button>
+  </form>
+</section>
+
+<!-- ================= FILTERS ================= -->
+<section class="filter-section" aria-label="Filters">
+  <div class="filters">
+
+    <!-- Cuisine -->
+    <div class="filter-group">
+      <h3>Cuisine</h3>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" name="cuisine" value="arabic"><span>Arabic</span></label>
+        <label class="chip"><input type="checkbox" name="cuisine" value="italian"><span>Italian</span></label>
+        <label class="chip"><input type="checkbox" name="cuisine" value="japanese"><span>Japanese</span></label>
+        <label class="chip"><input type="checkbox" name="cuisine" value="indian"><span>Indian</span></label>
+        <label class="chip"><input type="checkbox" name="cuisine" value="cafe"><span>Café &amp; Desserts</span></label>
+      </div>
+    </div>
+
+    <!-- Price -->
+    <div class="filter-group">
+      <h3>Price</h3>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" name="price" value="budget"><span>Budget · under BHD 5</span></label>
+        <label class="chip"><input type="checkbox" name="price" value="moderate"><span>Moderate · BHD 5–15</span></label>
+        <label class="chip"><input type="checkbox" name="price" value="fine"><span>Fine Dining · BHD 15+</span></label>
+      </div>
+    </div>
+
+    <!-- Location -->
+    <div class="filter-group">
+      <h3>Location</h3>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" name="location" value="manama"><span>Manama</span></label>
+        <label class="chip"><input type="checkbox" name="location" value="riffa"><span>Riffa</span></label>
+        <label class="chip"><input type="checkbox" name="location" value="muharraq"><span>Muharraq</span></label>
+        <label class="chip"><input type="checkbox" name="location" value="seef"><span>Seef</span></label>
+        <label class="chip"><input type="checkbox" name="location" value="juffair"><span>Juffair</span></label>
+      </div>
+    </div>
+
+    <!-- Facilities -->
+    <div class="filter-group">
+      <h3>Facilities</h3>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" name="facilities" value="parking"><span>Parking</span></label>
+        <label class="chip"><input type="checkbox" name="facilities" value="study"><span>Study-Friendly</span></label>
+        <label class="chip"><input type="checkbox" name="facilities" value="family"><span>Family-Friendly</span></label>
+        <label class="chip"><input type="checkbox" name="facilities" value="prayer"><span>Prayer Room</span></label>
+        <label class="chip"><input type="checkbox" name="facilities" value="outdoor"><span>Outdoor Seating</span></label>
+        <label class="chip"><input type="checkbox" name="facilities" value="wifi"><span>Free Wi-Fi</span></label>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= RESULTS ================= -->
+<section class="results" id="restaurants">
+  <div class="results-head">
+    <h2>Popular near you</h2>
+    <p>10 places found in Bahrain</p>
+  </div>
+
+  <div class="grid">
+
+    <!-- 1 -->
+    <article class="card">
+      <div class="card-media" style="--c1:#F7B267; --c2:#E76F51;">
+        <span class="media-emoji">🐟</span>
+        <span class="badge">Open now</span>
+        <label class="like">
+          <input type="checkbox" aria-label="Like Al Bindaira Café">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </label>
+      </div>
+      <div class="card-body">
+        <div class="card-head">
+          <h3>Al Bindaira Café</h3>
+          <span class="price">BHD 8–15</span>
+        </div>
+        <p class="meta">Arabic · Seafood · Manama</p>
+        <div class="rating">★★★★★ <b>4.6</b></div>
+        <ul class="tags">
+          <li>Parking</li>
+          <li>Family-Friendly</li>
+          <li>Prayer Room</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- 2 -->
+    <article class="card">
+      <div class="card-media" style="--c1:#A8DADC; --c2:#457B9D;">
+        <span class="media-emoji">📚</span>
+        <span class="badge">Study Spot</span>
+        <label class="like">
+          <input type="checkbox" aria-label="Like The Study Nook">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </label>
+      </div>
+      <div class="card-body">
+        <div class="card-head">
+          <h3>The Study Nook</h3>
+          <span class="price">BHD 3–6</span>
+        </div>
+        <p class="meta">Café · Juffair</p>
+        <div class="rating">★★★★★ <b>4.8</b></div>
+        <ul class="tags">
+          <li>Study-Friendly</li>
+          <li>Free Wi-Fi</li>
+          <li>Parking</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- 3 -->
+    <article class="card">
+      <div class="card-media" style="--c1:#FFB4A2; --c2:#E5989B;">
+        <span class="media-emoji">🍝</span>
+        <span class="badge">Popular</span>
+        <label class="like">
+          <input type="checkbox" aria-label="Like Rosso Italian Kitchen">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </label>
+      </div>
+      <div class="card-body">
+        <div class="card-head">
+          <h3>Rosso Italian Kitchen</h3>
+          <span class="price">BHD 12–20</span>
+        </div>
+        <p class="meta">Italian · Seef</p>
+        <div class="rating">★★★★☆ <b>4.5</b></div>
+        <ul class="tags">
+          <li>Family-Friendly</li>
+          <li>Parking</li>
+          <li>Outdoor Seating</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- 4 -->
+    <article class="card">
+      <div class="card-media" style="--c1:#F9C74F; --c2:#F3722C;">
+        <span class="media-emoji">🍛</span>
+        <span class="badge">Budget</span>
+        <label class="like">
+          <input type="checkbox" aria-label="Like Saffron House">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </label>
+      </div>
+      <div class="card-body">
+        <div class="card-head">
+          <h3>Saffron House</h3>
+          <span class="price">BHD 5–10</span>
+        </div>
+        <p class="meta">Indian · Manama</p>
+        <div class="rating">★★★★☆ <b>4.4</b></div>
+        <ul class="tags">
+          <li>Prayer Room</li>
+          <li>Family-Friendly</li>
+          <li>Budget-Friendly</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- 5 -->
+    <article class="card">
+      <div class="card-media" style="--c1:#90BE6D; --c2:#43AA8B;">
+        <span class="media-emoji">🍣</span>
+        <span class="badge">Open now</span>
+        <label class="like">
+          <input type="checkbox" aria-label="Like Sakura Sushi Bar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </label>
+      </div>
+      <div class="card-body">
+        <div class="card-head">
+          <h3>Sakura Sushi Bar</h3>
+          <span class="price">BHD 10–18</span>
+        </div>
+        <p class="meta">Japanese · Adliya</p>
+        <div class="rating">★★★★★ <b>4.7</b></div>
+        <ul class="tags">
+          <li>Parking</li>
+          <li>Outdoor Seating</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- 6 -->
+    <article class="card">
+      <div class="card-media" style="--c1:#D4A373; --c2:#A47148;">
+        <span class="media-emoji">☕</span>
+        <span class="badge">Study Spot</span>
+        <label class="like">
+          <input type="checkbox" aria-label="Like Café Mocha">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </label>
+      </div>
+      <div class="card-body">
+        <div class="card-head">
+          <h3>Café Mocha</h3>
+          <span class="price">BHD 2–5</span>
+        </div>
+        <p class="meta">Desserts · Riffa</p>
+        <div class="rating">★★★★☆ <b>4.3</b></div>
+        <ul class="tags">
+          <li>Study-Friendly</li>
+          <li>Free Wi-Fi</li>
+          <li>Budget-Friendly</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- 7 -->
+    <article class="card">
+      <div class="card-media" style="--c1:#E9C46A; --c2:#2A9D8F;">
+        <span class="media-emoji">🫖</span>
+        <span class="badge">Popular</span>
+        <label class="like">
+          <input type="checkbox" aria-label="Like Beit Al Qahwa">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </label>
+      </div>
+      <div class="card-body">
+        <div class="card-head">
+          <h3>Beit Al Qahwa</h3>
+          <span class="price">BHD 4–8</span>
+        </div>
+        <p class="meta">Arabic · Muharraq</p>
+        <div class="rating">★★★★★ <b>4.6</b></div>
+        <ul class="tags">
+          <li>Prayer Room</li>
+          <li>Family-Friendly</li>
+          <li>Outdoor Seating</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- 8 -->
+    <article class="card">
+      <div class="card-media" style="--c1:#A7C957; --c2:#386641;">
+        <span class="media-emoji">🥗</span>
+        <span class="badge">Open now</span>
+        <label class="like">
+          <input type="checkbox" aria-label="Like Green Fork">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </label>
+      </div>
+      <div class="card-body">
+        <div class="card-head">
+          <h3>Green Fork</h3>
+          <span class="price">BHD 6–12</span>
+        </div>
+        <p class="meta">Healthy · Seef</p>
+        <div class="rating">★★★★☆ <b>4.5</b></div>
+        <ul class="tags">
+          <li>Parking</li>
+          <li>Family-Friendly</li>
+          <li>Outdoor Seating</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- 9 -->
+    <article class="card">
+      <div class="card-media" style="--c1:#FCA311; --c2:#E85D04;">
+        <span class="media-emoji">🍔</span>
+        <span class="badge">Budget</span>
+        <label class="like">
+          <input type="checkbox" aria-label="Like Burger Yard">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </label>
+      </div>
+      <div class="card-body">
+        <div class="card-head">
+          <h3>Burger Yard</h3>
+          <span class="price">BHD 3–7</span>
+        </div>
+        <p class="meta">American · Riffa</p>
+        <div class="rating">★★★★☆ <b>4.2</b></div>
+        <ul class="tags">
+          <li>Budget-Friendly</li>
+          <li>Family-Friendly</li>
+          <li>Parking</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- 10 -->
+    <article class="card">
+      <div class="card-media" style="--c1:#FFD6A5; --c2:#F4A261;">
+        <span class="media-emoji">🥐</span>
+        <span class="badge">Study Spot</span>
+        <label class="like">
+          <input type="checkbox" aria-label="Like Le Petit Four">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </label>
+      </div>
+      <div class="card-body">
+        <div class="card-head">
+          <h3>Le Petit Four</h3>
+          <span class="price">BHD 5–9</span>
+        </div>
+        <p class="meta">French Bakery · Manama</p>
+        <div class="rating">★★★★★ <b>4.7</b></div>
+        <ul class="tags">
+          <li>Study-Friendly</li>
+          <li>Free Wi-Fi</li>
+          <li>Outdoor Seating</li>
+        </ul>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <strong>DineBH</strong> — Discover your next favourite table · Manama, Kingdom of Bahrain
+</footer>
+
+<!-- ================= LOGIN MODAL ================= -->
+<div class="modal-overlay" id="loginModal" aria-hidden="true">
+  <div class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <button type="button" class="modal-close" data-close aria-label="Close login dialog">&times;</button>
+    <h2 id="loginTitle">Welcome back</h2>
+    <p class="subtitle">Log in to save your favourite restaurants</p>
+
+    <button type="button" class="google-btn" id="loginGoogle">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/>
+        <path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/>
+        <path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238A11.91 11.91 0 0 1 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/>
+        <path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303a12.04 12.04 0 0 1-4.087 5.571l.003-.002 6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/>
+      </svg>
+      Continue with Google
+    </button>
+
+    <div class="divider">or</div>
+
+    <form class="auth-form" onsubmit="return false;">
+      <div>
+        <label for="loginEmail">Email address</label>
+        <input type="email" id="loginEmail" placeholder="you@example.com" autocomplete="email">
+      </div>
+      <div>
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" placeholder="Enter your password" autocomplete="current-password">
+      </div>
+      <button type="submit" class="btn-submit">Log In</button>
+    </form>
+
+    <p class="auth-footer">
+      New here? <a href="#" id="switchToSignup">Create an account</a>
+    </p>
+  </div>
+</div>
+
+<!-- ================= SIGNUP MODAL ================= -->
+<div class="modal-overlay" id="signupModal" aria-hidden="true">
+  <div class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="signupTitle">
+    <button type="button" class="modal-close" data-close aria-label="Close signup dialog">&times;</button>
+    <h2 id="signupTitle">Create your account</h2>
+    <p class="subtitle">Join DineBH and never lose a favourite spot</p>
+
+    <button type="button" class="google-btn" id="signupGoogle">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/>
+        <path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/>
+        <path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238A11.91 11.91 0 0 1 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/>
+        <path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303a12.04 12.04 0 0 1-4.087 5.571l.003-.002 6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/>
+      </svg>
+      Sign up with Google
+    </button>
+
+    <div class="divider">or</div>
+
+    <form class="auth-form" onsubmit="return false;">
+      <div>
+        <label for="signupName">Full name</label>
+        <input type="text" id="signupName" placeholder="Your name" autocomplete="name">
+      </div>
+      <div>
+        <label for="signupEmail">Email address</label>
+        <input type="email" id="signupEmail" placeholder="you@example.com" autocomplete="email">
+      </div>
+      <div>
+        <label for="signupPassword">Password</label>
+        <input type="password" id="signupPassword" placeholder="Create a password" autocomplete="new-password">
+      </div>
+      <button type="submit" class="btn-submit">Create Account</button>
+    </form>
+
+    <p class="auth-footer">
+      Already have an account? <a href="#" id="switchToLogin">Log in</a>
+    </p>
+  </div>
+</div>
+
+<script>
+(function(){
+  var loginModal  = document.getElementById('loginModal');
+  var signupModal = document.getElementById('signupModal');
+  var loginBtn    = document.getElementById('loginBtn');
+  var signupBtn   = document.getElementById('signupBtn');
+  var switchToSignup = document.getElementById('switchToSignup');
+  var switchToLogin  = document.getElementById('switchToLogin');
+  var lastFocused = null;
+
+  function openModal(modal){
+    lastFocused = document.activeElement;
+    closeModals();
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+    // focus first focusable element
+    var focusable = modal.querySelector('button, input, a');
+    if (focusable) setTimeout(function(){ focusable.focus(); }, 120);
+  }
+
+  function closeModal(modal){
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden','true');
+    if (!document.querySelector('.modal-overlay.is-open')) {
+      document.body.style.overflow = '';
+    }
+    if (lastFocused) { lastFocused.focus(); lastFocused = null; }
+  }
+
+  function closeModals(){
+    document.querySelectorAll('.modal-overlay.is-open').forEach(function(m){
+      m.classList.remove('is-open');
+      m.setAttribute('aria-hidden','true');
+    });
+  }
+
+  loginBtn.addEventListener('click', function(){ openModal(loginModal); });
+  signupBtn.addEventListener('click', function(){ openModal(signupModal); });
+
+  switchToSignup.addEventListener('click', function(e){
+    e.preventDefault();
+    openModal(signupModal);
+  });
+  switchToLogin.addEventListener('click', function(e){
+    e.preventDefault();
+    openModal(loginModal);
+  });
+
+  // Close on backdrop click
+  [loginModal, signupModal].forEach(function(modal){
+    modal.addEventListener('click', function(e){
+      if (e.target === modal) closeModal(modal);
+    });
+    // Close buttons inside modal
+    modal.querySelectorAll('[data-close]').forEach(function(btn){
+      btn.addEventListener('click', function(){ closeModal(modal); });
+    });
+  });
+
+  // Escape key closes
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') {
+      var open = document.querySelector('.modal-overlay.is-open');
+      if (open) closeModal(open);
+    }
+  });
+
+  // Google buttons — placeholder for OAuth flow
+  document.getElementById('loginGoogle').addEventListener('click', function(){
+    // Replace with real Google OAuth (e.g. Google Identity Services)
+    console.log('Login with Google clicked');
+  });
+  document.getElementById('signupGoogle').addEventListener('click', function(){
+    // Replace with real Google OAuth (e.g. Google Identity Services)
+    console.log('Sign up with Google clicked');
+  });
+})();
+</script>
+
+</body>
+</html>
