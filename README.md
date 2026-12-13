@@ -29,6 +29,8 @@ Security configurations
 1)	Public access to s3 objects remains blocked.
 2)	S3 bucket policy restricts access to only specific cloud front distributions.
 3)	Cloud front uses origin access control.
+
+   
 Troubleshooting
 During deployment I faced one issue which was “403 access denied”.
 Problem: Cloud front distribution was not configured to serve test.html when users accessed root url. Problem was with root object configuration.
