@@ -40,9 +40,13 @@ Security configurations
 Troubleshooting
 
 During deployment I faced one issue which was “403 access denied”.
-Problem: Cloud front distribution was not configured to serve test.html when users accessed root url. Problem was with root object configuration.
+Problem number 1: Cloud front distribution was not configured to serve test.html when users accessed root URL. Problem was with root object configuration.
 Solution: Configured the root object as test.html in cloud front distribution settings.
-The cloud front was serving requests properly after configuration.
+
+Problem number 2: Accidentally website endpoint was selected as origin.
+Solution: Changed website endpoint with S3 REST endpoint.
+
+After fixing the two problems the cloud front distribution was serving content to users.
 
 What I learned throughout the project
 
