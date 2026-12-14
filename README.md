@@ -48,6 +48,13 @@ Solution: Changed website endpoint with S3 REST endpoint.
 
 After fixing the two problems the cloud front distribution was serving content to users.
 
+
+Cost optimization
+
+
+CloudFront is integrated with Amazon S3 to cache static content closer to users. This reduces direct requests to the S3 bucket, improving performance and providing a more cost-efficient solution for high-traffic scenarios.
+
+
 What I learned throughout the project
 
 1)	How to serve static website using s3 and cloud front.
